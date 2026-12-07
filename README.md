@@ -1,64 +1,40 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-</head>
-<body>
+# Hi, I'm Andrey Pascoa
 
-<h1>Hi, I'm <strong>Andrey Pascoa</strong></h1>
+Full Stack Developer working with **Java / Spring Boot** and **C# / .NET**, based in Sorocaba, SP, Brazil.
 
-<p>
-    I'm a software developer passionate about building robust solutions across mobile, web, 
-    and AI-driven environments. I enjoy exploring new technologies, solving real-world problems, 
-    and contributing to meaningful projects.
-</p>
+I'm a mid-level systems analyst at Primos Lar e Construção, where I build REST APIs in Java 21 with Spring Boot, Maven and Docker, model relational data and gather requirements directly with the store teams.
 
-<hr>
+Before that, at Seiren do Brasil, I went from IT apprentice to junior and then mid-level developer. I built a textile production scheduling system in C#/.NET and SQL Server that distributes operations across machines and replans when a machine stops.
 
-<h2>What I'm Working On</h2>
-<ul>
-    <li><strong>Industrial AI System</strong>: Developing a real-time defect detection solution for textile manufacturing.</li>
-    <li><strong>Web & Mobile Development</strong>: Creating scalable applications using React Native, Expo, C#, and .NET Framework.</li>
-    <li><strong>Voice Recognition Tools</strong>: Implementing speech recognition features for Android using Kotlin and React Native.</li>
-</ul>
+## Tech Stack
 
-<hr>
+| Area | Technologies |
+|------|--------------|
+| Back-end | Java 21, Spring Boot, C#, .NET, ASP.NET Core, Entity Framework Core |
+| Front-end | React, TypeScript |
+| Databases | SQL Server, PostgreSQL, SQLite, DynamoDB |
+| Cloud and DevOps | Docker, GitHub Actions, AWS Lambda, SNS, SQS |
+| Testing | JUnit 5, MockMvc, xUnit |
 
-<h2>What I'm Learning</h2>
-<ul>
-    <li><strong>Image Processing & Computer Vision</strong>: Working with OpenCV and OpenCvSharp for C++ and C#.</li>
-    <li><strong>NoSQL Databases</strong>: Studying scalable database architectures for high-performance applications.</li>
-    <li><strong>Embedded Systems</strong>: Experimenting with Raspberry Pi 4 for industrial and IoT solutions.</li>
-</ul>
+## Featured Projects
 
-<hr>
+### [Production Scheduling API](https://github.com/AndreyPascoa/production-scheduling-api) · Java 21 · Spring Boot
 
-<h2>Professional Experience</h2>
-<h3>Software Developer — Seiren do Brasil</h3>
-<ul>
-    <li>Full-Stack and Mobile Development</li>
-    <li>API development and integration</li>
-    <li>Implementation of facial recognition systems</li>
-    <li>Development of Bluetooth management libraries</li>
-    <li>Creation of serial communication tools for industrial environments</li>
-</ul>
+Schedules production orders across factory machines, respecting each machine's shift and downtimes. When a machine breaks, it builds replanning options with the impact of each one and lets the operator choose.
 
-<hr>
+`Spring Boot` `JPA` `PostgreSQL` `JUnit 5` `Docker` `GitHub Actions`
 
-<h2>Interests</h2>
-<ul>
-    <li>Artificial Intelligence applied to industrial and operational processes</li>
-    <li>Software architecture focused on scalability and maintainability</li>
-    <li>Open-source collaboration and learning</li>
-</ul>
+### [Stock Transfer API](https://github.com/AndreyPascoa/stock-transfer-api) · C# · .NET 10
 
-<hr>
+Manages stock transfers between the stores of a retail chain, from the request to the delivery. Reserves stock on approval, uses optimistic concurrency so the same units are never promised twice, and suggests which stores should replenish the ones below their minimum.
 
-<h2>Contact</h2>
-<ul>
-    <li><strong>Email</strong>: <a href="mailto:andrey.pascoa@gmail.com">andrey.pascoa@gmail.com</a></li>
-    <li><strong>LinkedIn</strong>: <a href="https://www.linkedin.com/in/andrey-pascoa/" target="_blank">linkedin.com/in/andrey-pascoa</a></li>
-</ul>
+`ASP.NET Core` `EF Core` `SQL Server` `xUnit` `Docker` `GitHub Actions`
 
-</body>
-</html>
+### [Process Scheduling Simulator](https://github.com/AndreyPascoa/Simulador_Processos) · C#
+
+Simulates CPU process scheduling algorithms and compares their results.
+
+## Contact
+
+- LinkedIn: [linkedin.com/in/andrey-pascoa](https://www.linkedin.com/in/andrey-pascoa/)
+- Email: [andrey.pascoa@gmail.com](mailto:andrey.pascoa@gmail.com)
