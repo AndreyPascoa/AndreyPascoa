@@ -1,10 +1,10 @@
 # Hi, I'm Andrey Pascoa
 
-Full Stack Developer working with **Java / Spring Boot** and **C# / .NET**, based in Sorocaba, SP, Brazil.
+Software Engineer working full stack with **Java / Spring Boot** and **C# / .NET**, based in Sorocaba, SP, Brazil.
 
-I'm a mid-level systems analyst at Primos Lar e Construção, where I build REST APIs in Java 21 with Spring Boot, Maven and Docker, model relational data and gather requirements directly with the store teams.
+I'm a Mid-Level Software Engineer at Primos Lar e Construção, where I build REST APIs in Java 21 with Spring Boot, Maven and Docker, model relational data and gather requirements directly with the store teams.
 
-Before that, at Seiren do Brasil, I went from IT apprentice to junior and then mid-level developer. I built a textile production scheduling system in C#/.NET and SQL Server that distributes operations across machines and replans when a machine stops.
+Before that, at Seiren do Brasil, I went from IT apprentice to Junior and then Mid-Level Software Engineer, leading a team of 5 developers. I built a textile production scheduling system in C#/.NET and SQL Server that distributes operations across machines and replans when a machine stops.
 
 ## Tech Stack
 
