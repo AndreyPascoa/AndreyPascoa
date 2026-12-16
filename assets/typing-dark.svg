@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 28" width="380" height="28" role="img"><title>java, c# and react; sorocaba, brazil; started as an apprentice in 2023; mba at usp, in progress</title>
+<style>text{font:18px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#9198a1}
+@media (prefers-reduced-motion:no-preference){.a{animation:16s infinite}.c{animation:c 1s step-end infinite}}@media (prefers-reduced-motion:reduce){.a{animation:none!important}}@keyframes c{50%{opacity:0}}
+.l0{opacity:1}.k0{transform:translateX(194.4px)}
+@keyframes l0{0%,24%{opacity:1}24.01%,100%{opacity:0}}
+@keyframes r0{0%,0%{transform:translateX(-194.4px);animation-timing-function:steps(18)}7.56%,100%{transform:translateX(0)}}
+@keyframes k0{0%,0%{transform:translateX(0);animation-timing-function:steps(18)}7.56%,100%{transform:translateX(194.4px)}}
+.l1{opacity:0}.k1{transform:translateX(172.8px)}
+@keyframes l1{0%,24.99%{opacity:0}25%,49%{opacity:1}49.01%,100%{opacity:0}}
+@keyframes r1{0%,25%{transform:translateX(-172.8px);animation-timing-function:steps(16)}31.72%,100%{transform:translateX(0)}}
+@keyframes k1{0%,25%{transform:translateX(0);animation-timing-function:steps(16)}31.72%,100%{transform:translateX(172.8px)}}
+.l2{opacity:0}.k2{transform:translateX(345.6px)}
+@keyframes l2{0%,49.99%{opacity:0}50%,74%{opacity:1}74.01%,100%{opacity:0}}
+@keyframes r2{0%,50%{transform:translateX(-345.6px);animation-timing-function:steps(32)}63.44%,100%{transform:translateX(0)}}
+@keyframes k2{0%,50%{transform:translateX(0);animation-timing-function:steps(32)}63.44%,100%{transform:translateX(345.6px)}}
+.l3{opacity:0}.k3{transform:translateX(248.4px)}
+@keyframes l3{0%,74.99%{opacity:0}75%,99%{opacity:1}99.01%,100%{opacity:0}}
+@keyframes r3{0%,75%{transform:translateX(-248.4px);animation-timing-function:steps(23)}84.66%,100%{transform:translateX(0)}}
+@keyframes k3{0%,75%{transform:translateX(0);animation-timing-function:steps(23)}84.66%,100%{transform:translateX(248.4px)}}
+</style>
+<clipPath id="p0"><rect class="a" style="animation-name:r0" width="194.4" height="28"/></clipPath>
+<g class="a l0" style="animation-name:l0"><text y="20" textLength="194.4" clip-path="url(#p0)">java, c# and react</text><g class="a k0" style="animation-name:k0"><rect class="c" x="1" y="4" width="2" height="20" fill="#9198a1"/></g></g>
+<clipPath id="p1"><rect class="a" style="animation-name:r1" width="172.8" height="28"/></clipPath>
+<g class="a l1" style="animation-name:l1"><text y="20" textLength="172.8" clip-path="url(#p1)">sorocaba, brazil</text><g class="a k1" style="animation-name:k1"><rect class="c" x="1" y="4" width="2" height="20" fill="#9198a1"/></g></g>
+<clipPath id="p2"><rect class="a" style="animation-name:r2" width="345.6" height="28"/></clipPath>
+<g class="a l2" style="animation-name:l2"><text y="20" textLength="345.6" clip-path="url(#p2)">started as an apprentice in 2023</text><g class="a k2" style="animation-name:k2"><rect class="c" x="1" y="4" width="2" height="20" fill="#9198a1"/></g></g>
+<clipPath id="p3"><rect class="a" style="animation-name:r3" width="248.4" height="28"/></clipPath>
+<g class="a l3" style="animation-name:l3"><text y="20" textLength="248.4" clip-path="url(#p3)">mba at usp, in progress</text><g class="a k3" style="animation-name:k3"><rect class="c" x="1" y="4" width="2" height="20" fill="#9198a1"/></g></g>
+</svg>
