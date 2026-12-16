@@ -1,18 +1,15 @@
 // Generates the animated SVGs used in the profile README: node assets/build.mjs
 import { writeFileSync } from 'node:fs';
 
-const C = { bg: '#12151d', win: '#1b1f2a', bar: '#252a37', line: '#3a4152', ink: '#e8ebf2', soft: '#a3acbf', dim: '#6b7489',
-  key: '#ff8fa3', type: '#ffd479', call: '#8ecbff', ok: '#7ee2a0', bad: '#ff8a7a' };
-const MONO = `ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace`;
+const C = { bg: '#12151d', ink: '#eef0f6', soft: '#aab3c5', line: '#3a4152', red: '#e5484d', sky: '#8ecbff', sun: '#ffd479', mint: '#7ee2a0' };
 const SANS = `'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif`;
-const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const MONO = `ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace`;
 const save = (file, w, h, title, desc, css, body) => writeFileSync(new URL(file, import.meta.url),
 `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-labelledby="t d">
 <title id="t">${title}</title>
 <desc id="d">${desc}</desc>
 <style>
-text{font-family:${SANS};fill:${C.ink}}.m,.m text{font-family:${MONO}}.soft{fill:${C.soft}}.dim{fill:${C.dim}}
-.key{fill:${C.key}}.type{fill:${C.type}}.call{fill:${C.call}}.ok{fill:${C.ok}}.bad{fill:${C.bad}}
+text{font-family:${SANS};fill:${C.ink}}.soft{fill:${C.soft}}
 ${css}
 </style>
 <rect width="${w}" height="${h}" rx="14" fill="${C.bg}"/>
@@ -21,126 +18,95 @@ ${body}
 `);
 const pct = n => +n.toFixed(2) + '%';
 
-// Small highlighter for the Java excerpt.
-const paint = code => esc(code).replace(/\b(for|return)\b|\b(ProductionOrder|Assignment)\b|\b(\w+)(?=\()/g,
-  (m, k, t) => `<tspan class="${k ? 'key' : t ? 'type' : 'call'}">${m}</tspan>`);
+// Someone coding with headphones on, seen from behind. Drawn in a 440 x 380 box.
+const codeLines = [[0, 70, C.red], [18, 120, C.sky], [18, 84, C.ink], [36, 132, C.sun], [36, 64, C.mint], [18, 104, C.sky], [0, 40, C.ink]];
+const desk = `<rect width="440" height="380" rx="18" fill="#232b40"/>
+<circle cx="372" cy="62" r="24" fill="#f6e7b8"/><circle cx="362" cy="55" r="21" fill="#232b40"/>
+${[[40, 52], [92, 30], [404, 128], [30, 132]].map(([x, y], i) => `<circle class="star s${i}" cx="${x}" cy="${y}" r="2.5" fill="#f6e7b8"/>`).join('')}
+<rect x="78" y="62" width="284" height="178" rx="10" fill="#0c0f16"/><rect x="88" y="72" width="264" height="158" rx="4" fill="#1a2030"/>
+${codeLines.map(([x, w, f], i) => `<rect class="code c${i}" x="${106 + x}" y="${88 + i * 19}" width="${w}" height="8" rx="4" fill="${f}"/>`).join('')}
+<rect x="204" y="240" width="32" height="30" fill="#0c0f16"/>
+<rect y="268" width="440" height="14" fill="#b9825a"/><rect y="282" width="440" height="98" fill="#7d5238"/>
+<path class="steam" d="M376 218q-8-10 0-20t0-20" fill="none" stroke="#dfe4f2" stroke-width="3" stroke-linecap="round"/>
+<path d="M392 238h10a9 9 0 0 1 0 18h-10" fill="none" stroke="#dfe4f2" stroke-width="5"/><path d="M358 228h36v32a8 8 0 0 1-8 8h-20a8 8 0 0 1-8-8z" fill="#f2f4fa"/>
+<path d="M34 238h36l-5 30H39z" fill="#d8734f"/><path d="M52 240c-4-26-22-30-30-48 20 2 30 18 30 34 0-22 6-42 22-50 4 24-10 42-18 64z" fill="#5fae7b"/>
+<g class="note n1"><path d="M300 178v-26l14-4v26" fill="none" stroke="${C.sun}" stroke-width="4"/><ellipse cx="295" cy="179" rx="7" ry="5" fill="${C.sun}"/><ellipse cx="309" cy="175" rx="7" ry="5" fill="${C.sun}"/></g>
+<g class="note n2"><path d="M146 186v-28q10 2 12 12" fill="none" stroke="${C.red}" stroke-width="4"/><ellipse cx="141" cy="187" rx="7" ry="5" fill="${C.red}"/></g>
+<path d="M112 380c0-62 34-92 84-98h48c50 6 84 36 84 98z" fill="#39466b"/>
+<g class="head"><rect x="202" y="252" width="36" height="40" rx="12" fill="#c98e6b"/>
+<ellipse cx="177" cy="226" rx="7" ry="11" fill="#c98e6b"/><ellipse cx="263" cy="226" rx="7" ry="11" fill="#c98e6b"/>
+<path d="M178 226c-4-36 14-58 42-58s46 22 42 58c-2 26-18 44-42 44s-40-18-42-44z" fill="#2a1d18"/>
+<path d="M194 186c8-8 18-10 28-9" fill="none" stroke="#4a352c" stroke-width="5" stroke-linecap="round"/>
+<path d="M172 218c-2-38 18-62 48-62s50 24 48 62" fill="none" stroke="#0c0f16" stroke-width="10"/>
+<rect x="160" y="208" width="20" height="38" rx="9" fill="#0c0f16"/><rect x="260" y="208" width="20" height="38" rx="9" fill="#0c0f16"/>
+<rect x="160" y="216" width="6" height="22" rx="3" fill="${C.red}"/><rect x="274" y="216" width="6" height="22" rx="3" fill="${C.red}"/></g>
+<path d="M150 380v-48c0-20 14-32 34-32h72c20 0 34 12 34 32v48z" fill="#0f121a"/>
+<path d="M168 380v-44c0-10 6-16 14-18v62zM272 380v-44c0-10-6-16-14-18v62z" fill="${C.red}"/>
+<rect x="196" y="318" width="48" height="12" rx="6" fill="#262c3b"/>`;
+const deskCss = `.code{transform-box:fill-box;transform-origin:left}.note{opacity:0}.steam{opacity:.6}
+@media (prefers-reduced-motion:no-preference){
+.head{animation:nod 1.6s ease-in-out infinite}.steam{animation:steam 3s ease-in-out infinite}
+.code{animation:9s linear infinite}${codeLines.map((_, i) => `.c${i}{animation-name:w${i}}`).join('')}
+.note{animation:note 4.8s ease-out infinite}.n2{animation-delay:2.4s}.star{animation:star 4s ease-in-out infinite}.s1{animation-delay:1s}.s2{animation-delay:2s}.s3{animation-delay:3s}
+}
+@keyframes nod{50%{transform:translateY(4px)}}
+@keyframes steam{0%{transform:translateY(8px);opacity:0}50%{opacity:.7}100%{transform:translateY(-10px);opacity:0}}
+@keyframes note{0%{transform:translateY(16px);opacity:0}25%{opacity:1}100%{transform:translateY(-70px);opacity:0}}
+@keyframes star{50%{opacity:.25}}
+${codeLines.map((_, i) => `@keyframes w${i}{0%,${4 + i * 10}%{transform:scaleX(0)}${12 + i * 10}%,94%{transform:scaleX(1);opacity:1}98%,100%{transform:scaleX(1);opacity:0}}`).join('\n')}`;
 
-// Editor typing the scheduling loop of production-scheduling-api, then its tests running.
-function editor({ file, w, h, win, size, lead, code, results, intro }) {
-  const cw = size * .605, pad = 22, barH = lead * 1.45, [x, y, ww, wh] = win;
-  const left = x + pad + cw * 3, top = y + barH + lead * 1.15, T = 16;
-  const css = [], rows = [];
-  let t = 4;
-  const typed = (text, html, tx, ty, speed) => {
-    const i = rows.length, n = text.length, end = t + n * speed, dist = n * cw + 8;
-    css.push(`.c${i}{transform:translateX(${ww}px)}`,
-      `@keyframes c${i}{0%,${pct(t)}{transform:translateX(0);animation-timing-function:steps(${n})}${pct(end)}{transform:translateX(${dist.toFixed(1)}px);animation-timing-function:step-end}${pct(end + .6)},100%{transform:translateX(${ww}px)}}`,
-      `@keyframes k${i}{0%,${pct(t - .01)}{opacity:0}${pct(t)},${pct(end + .59)}{opacity:1}${pct(end + .6)},100%{opacity:0}}`);
-    rows.push(`<text x="${tx}" y="${ty}" font-size="${size}">${html}</text>` +
-      `<g class="c c${i}"><rect x="${tx - 2}" y="${ty - size * 1.05}" width="${ww}" height="${size * 1.45}" fill="${C.win}"/>` +
-      `<rect class="k" style="animation-name:k${i}" x="${tx}" y="${ty - size * .9}" width="${cw}" height="${size * 1.15}" fill="${C.ink}"/></g>`);
-    css.push(`.c${i}{--n:c${i}}`);
-    t = end + .6;
-  };
-  code.forEach(([indent, text], i) => {
-    rows.gutter = (rows.gutter || '') + `<text class="dim" x="${x + pad + cw * 1.4}" y="${top + i * lead}" font-size="${size}" text-anchor="end">${i + 1}</text>`;
-    typed(text, paint(text), left + indent * cw, top + i * lead, .16);
-  });
-  const ty = top + (code.length - .45) * lead, cmdY = ty + lead * 1.25;
-  t += 3;
-  rows.push(''); // keeps ids unique after the prompt
-  typed('mvn test', 'mvn test', x + pad + cw * 2, cmdY, .5);
-  const out = results.map(([cls, text], i) => {
-    const at = t + 4 + i * 2.5;
-    css.push(`@keyframes o${i}{0%,${pct(at)}{opacity:0}${pct(at + .3)},100%{opacity:1}}`);
-    return `<text class="o ${cls}" style="animation-name:o${i}" x="${x + pad}" y="${cmdY + (i + 1) * lead}" font-size="${size}">${text}</text>`;
+const phrases = ['Software Engineer from Sorocaba, Brazil', 'From IT apprentice to leading 5 developers', 'Building with Java, C# and React', 'Studying for an MBA at USP'];
+function hello({ file, w, h, scene, x, hi, name, y, size, area }) {
+  const cw = size * .605, n = phrases.length, span = 100 / n, css = [deskCss];
+  const rows = phrases.map((p, i) => {
+    const s = i * span, len = p.length, d = (len * cw + 6).toFixed(1), on = s + 1 + len * .26, off = s + span - .6;
+    css.push(`.p${i}{opacity:${i ? 0 : 1}}
+@keyframes p${i}{${i ? `0%,${pct(s)}{opacity:0}` : ''}${pct(s + .01)},${pct(off)}{opacity:1}${pct(off + .01)},100%{opacity:0}}
+@keyframes m${i}{0%,${pct(s + 1)}{transform:translateX(0);animation-timing-function:steps(${len})}${pct(on)},100%{transform:translateX(${d}px)}}`);
+    return `<g class="p p${i}" style="animation-name:p${i}"><text x="${x}" y="${y}" font-size="${size}" style="font-family:${MONO.replace(/'/g, '')};fill:${C.sun}">${p}</text>` +
+      `<g class="p mask" style="animation-name:m${i}"><rect x="${x - 2}" y="${y - size * 1.1}" width="${area + 40}" height="${size * 1.6}" fill="${C.bg}"/><rect class="caret" x="${x}" y="${y - size * .92}" width="${size * .12}" height="${size * 1.2}" fill="${C.ink}"/></g></g>`;
   }).join('\n');
-  css.push(`.k{opacity:0}
-@media (prefers-reduced-motion:no-preference){.c{animation:var(--n) ${T}s infinite}.k,.o{animation-duration:${T}s;animation-iteration-count:infinite}.scene{animation:scene ${T}s linear infinite}}
-@media (prefers-reduced-motion:reduce){.k,.o{animation:none!important}}
-@keyframes scene{0%,96%{opacity:1}98.5%{opacity:0}99.9%{opacity:0}100%{opacity:1}}`);
-  const r = size * .33, cy = y + barH / 2;
-  save(file, w, h, 'Andrey Pascoa, Software Engineer',
-    'A code editor types the scheduling loop of the Production Scheduling API and a terminal runs its 18 tests, all passing.', css.join('\n'),
-`${intro}
-<clipPath id="w"><rect x="${x}" y="${y}" width="${ww}" height="${wh}" rx="10"/></clipPath>
-<g class="m" clip-path="url(#w)">
-<rect x="${x}" y="${y}" width="${ww}" height="${wh}" fill="${C.win}"/>
-<rect x="${x}" y="${y}" width="${ww}" height="${barH}" fill="${C.bar}"/>
-${['#ff6b5e', '#f5bf4f', '#61c554'].map((f, i) => `<circle cx="${x + pad + r + i * r * 3.2}" cy="${cy}" r="${r}" fill="${f}"/>`).join('')}
-<text class="soft" x="${x + pad + r * 12}" y="${cy + size * .33}" font-size="${size * .92}">EarliestFinishScheduler.java</text>
-${rows.gutter}
-<g class="scene">
-${rows.filter(Boolean).join('\n')}
-${out}
+  css.push(`.mask{transform:translateX(${area + 60}px)}
+@media (prefers-reduced-motion:no-preference){.p{animation-duration:18s;animation-iteration-count:infinite}.caret{animation:caret 1s step-end infinite}}
+@media (prefers-reduced-motion:reduce){.p{animation:none!important}}
+@keyframes caret{50%{opacity:0}}`);
+  save(file, w, h, "Hi, I'm Andrey Pascoa", `A person with headphones codes at a desk at night while these lines are typed: ${phrases.join('; ')}.`, css.join('\n'),
+`<text class="soft" x="${x}" y="${hi[0]}" font-size="${hi[1]}">Hi, I'm</text>
+<text x="${x - 2}" y="${name[0]}" font-size="${name[1]}" font-weight="700">Andrey Pascoa</text>
+<clipPath id="a"><rect x="${x - 4}" y="${y - size * 1.3}" width="${area}" height="${size * 2}"/></clipPath>
+<g clip-path="url(#a)">
+${rows}
 </g>
-<line x1="${x}" x2="${x + ww}" y1="${ty}" y2="${ty}" stroke="${C.line}" stroke-width="2"/>
-<text class="ok" x="${x + pad}" y="${cmdY}" font-size="${size}">$</text>
-</g>
-<rect x="${x}" y="${y}" width="${ww}" height="${wh}" rx="10" fill="none" stroke="${C.line}" stroke-width="2"/>`);
+<clipPath id="r"><rect width="440" height="380" rx="18"/></clipPath>
+<g transform="${scene}"><g clip-path="url(#r)">${desk}</g></g>`);
 }
+hello({ file: 'hello.svg', w: 1200, h: 420, scene: 'translate(740 20)', x: 52, hi: [140, 32], name: [218, 78], y: 282, size: 23.5, area: 660 });
+hello({ file: 'hello-narrow.svg', w: 640, h: 800, scene: 'translate(24 270) scale(1.345)', x: 30, hi: [58, 34], name: [138, 80], y: 206, size: 22.5, area: 600 });
 
-editor({ file: 'editor.svg', w: 1200, h: 448, win: [520, 28, 652, 392], size: 18.5, lead: 27,
-  code: [[0, 'for (ProductionOrder order : sortByPriority(orders)) {'], [4, 'Assignment assignment = findEarliestFinish('],
-    [8, 'order, machines, downtimes, nextFreeTime);'], [4, 'nextFreeTime.put('], [8, 'assignment.machine().getId(), assignment.end());'],
-    [4, 'assignments.add(assignment);'], [0, '}'], [0, 'return assignments;']],
-  results: [['soft', 'Tests run: 18, Failures: 0, Errors: 0, Skipped: 0'], ['ok', 'BUILD SUCCESS']],
-  intro: `<text x="48" y="196" font-size="60" font-weight="700">Andrey Pascoa</text>
-<text x="50" y="246" font-size="31">Software Engineer</text>
-<text class="soft" x="50" y="292" font-size="22">Java and Spring Boot, C# and .NET</text>` });
-editor({ file: 'editor-narrow.svg', w: 640, h: 824, win: [18, 206, 604, 600], size: 22.5, lead: 35,
-  code: [[0, 'for (ProductionOrder order'], [8, ': sortByPriority(orders)) {'], [4, 'Assignment assignment ='], [6, 'findEarliestFinish(order,'],
-    [8, 'machines, downtimes,'], [8, 'nextFreeTime);'], [4, 'nextFreeTime.put('], [6, 'assignment.machine().getId(),'], [6, 'assignment.end());'],
-    [4, 'assignments.add(assignment);'], [0, '}']],
-  results: [['soft', 'Tests run: 18, Failures: 0, Errors: 0'], ['ok', 'BUILD SUCCESS']],
-  intro: `<text x="30" y="84" font-size="62" font-weight="700">Andrey Pascoa</text>
-<text x="32" y="132" font-size="36">Software Engineer</text>
-<text class="soft" x="32" y="176" font-size="29">Java and Spring Boot, C# and .NET</text>` });
-
-// Two approvals of the same stock: the row version lets only the first one through.
-function requests({ file, w, h, size, nodes, links, rest, caption }) {
-  const T = 13, css = [], { a, b, api, db } = nodes, pw = n => n * size * .605 + 26, ph = size * 1.8;
-  const pill = (id, text, cls, from, to, t0, t1, stay) => {
-    const wd = pw(text.length), [x0, y0] = from, [x1, y1] = to, dx = x1 - x0, dy = y1 - y0;
-    css.push(`.${id}{transform:translate(${dx}px,${dy}px);opacity:${stay ? 1 : 0}}`,
-      `@keyframes ${id}{0%,${t0}%{transform:translate(0,0);opacity:0}${t0 + 2}%{transform:translate(0,0);opacity:1}${t1}%{transform:translate(${dx}px,${dy}px);opacity:1}${stay ? '95%' : pct(t1 + 2)}{transform:translate(${dx}px,${dy}px);opacity:${stay ? 1 : 0}}${stay ? '98%,' : ''}100%{transform:translate(${dx}px,${dy}px);opacity:0}}`);
-    return `<g class="p ${id}" style="animation-name:${id}"><rect x="${x0 - wd / 2}" y="${y0 - ph / 2}" width="${wd}" height="${ph}" rx="6" fill="${C.bg}" stroke="${C[cls] || C.ink}" stroke-width="2"/>` +
-      `<text class="${cls}" x="${x0}" y="${y0 + size * .34}" font-size="${size}" text-anchor="middle">${text}</text></g>`;
-  };
-  const show = (id, t0, t1, last) => css.push(`.${id}{opacity:${last ? 1 : 0}}`,
-    `@keyframes ${id}{${t0 ? `0%,${t0}%{opacity:0}` : ''}${t0 ? pct(t0 + 1) : '0%'},${t1}%{opacity:1}${last ? '' : `${pct(t1 + 1)},100%{opacity:0}`}}`);
-  const box = ([x, y, bw, bh], title, sub) => `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="10" fill="${C.win}" stroke="${C.line}" stroke-width="2"/>` +
-    `<text x="${x + bw / 2}" y="${y + bh / 2 - size * .25}" font-size="${size * 1.1}" font-weight="600" text-anchor="middle">${title}</text>` +
-    `<text class="soft m" x="${x + bw / 2}" y="${y + bh / 2 + size * 1.15}" font-size="${size * .92}" text-anchor="middle">${sub}</text>`;
-  const [dx, dy, dw, dh] = db, e = dh * .13, mid = dx + dw / 2;
-  show('v1', 0, 45); show('v2', 45, 100, true); show('s1', 0, 44); show('s2', 45, 100, true);
-  const ver = (id, n) => `<text class="m v ${id}" style="animation-name:${id}" x="${mid}" y="${dy + dh / 2 + size * 1.5}" font-size="${size * .92}" text-anchor="middle">Version = ${n}</text>`;
-  const cap = (id, text) => `<text class="soft v ${id}" style="animation-name:${id}" x="${caption[0]}" y="${caption[1]}" font-size="${size}" text-anchor="middle">${text}</text>`;
-  const pills = [
-    pill('q1', 'POST approve', '', links.a[0], links.a[1], 5, 20), pill('q2', 'POST approve', '', links.b[0], links.b[1], 8, 23),
-    pill('u1', 'Version = 1', '', links.d1[0], links.d1[1], 27, 42), pill('u2', 'Version = 1', '', links.d2[0], links.d2[1], 34, 49),
-    pill('r1', '200 OK', 'ok', links.a[1], rest.a, 52, 66, true), pill('r2', '409 Conflict', 'bad', links.b[1], rest.b, 57, 71, true)];
-  css.push(`.l{stroke:${C.line};stroke-width:2;stroke-dasharray:6 7}
-@media (prefers-reduced-motion:no-preference){.p,.v{animation-duration:${T}s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}}
-@media (prefers-reduced-motion:reduce){.p,.v{animation:none!important}}`);
-  const line = ([[x1, y1], [x2, y2]]) => `<line class="l" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
-  save(file, w, h, 'Optimistic concurrency in Stock Transfer',
-    'Two managers approve transfers of the same stock at the same time. The API saves the first one and answers 200 OK; the second one gets 409 Conflict.', css.join('\n'),
-`${[links.a, links.b, links.line].map(line).join('')}
-<g class="m">${pills.join('\n')}</g>
-${box(a, 'Manager A', 'Next.js')}${box(b, 'Manager B', 'Next.js')}${box(api, 'Stock Transfer API', 'ASP.NET Core')}
-<path d="M${dx} ${dy + e}v${dh - 2 * e}a${dw / 2} ${e} 0 0 0 ${dw} 0v-${dh - 2 * e}" fill="${C.win}" stroke="${C.line}" stroke-width="2"/>
-<ellipse cx="${mid}" cy="${dy + e}" rx="${dw / 2}" ry="${e}" fill="${C.bar}" stroke="${C.line}" stroke-width="2"/>
-<text x="${mid}" y="${dy + dh / 2 + size * .1}" font-size="${size * 1.1}" font-weight="600" text-anchor="middle">SQL Server</text>
-${ver('v1', 1)}${ver('v2', 2)}
-${cap('s1', 'Two managers approve the same stock')}${cap('s2', 'Only the first approval is saved')}`);
+// Career so far: a marker travels along the line and each step lights up when it arrives.
+const steps = [['Nov 2023', 'IT Apprentice', 'Seiren do Brasil'], ['Jan 2025', 'Junior Software Engineer', 'Seiren do Brasil'],
+  ['Aug 2025', 'Mid-Level Software Engineer', 'Seiren, leading 5 developers'], ['Mar 2026', 'Mid-Level Software Engineer', 'Primos Lar e Construção']];
+function journey({ file, w, h, at, size, vertical }) {
+  const [p0, p3] = [at(0), at(3)], at0 = [6, 26, 46, 66], axis = vertical ? 'Y' : 'X', len = vertical ? p3[1] - p0[1] : p3[0] - p0[0];
+  const css = [`.bar{transform-box:fill-box;transform-origin:0 0}.me{transform:translate${axis}(${len}px)}
+@media (prefers-reduced-motion:no-preference){.bar,.me,.st,.pop{animation:12s ease-in-out infinite}.bar{animation-name:bar}.me{animation-name:me}${steps.map((_, i) => `.t${i}{animation-name:t${i}}.o${i}{animation-name:o${i}}`).join('')}}`,
+    `.pop{transform-box:fill-box;transform-origin:center;opacity:0}`];
+  const stops = f => `0%,${at0[0]}%{transform:${f(0)}}` + [1, 2, 3].map(i => `${at0[i] - 9}%{transform:${f(i - 1)}}${at0[i]}%{transform:${f(i)}}`).join('') + `100%{transform:${f(3)}}`;
+  css.push(`@keyframes bar{${stops(i => `scale${axis}(${+(i / 3).toFixed(4)})`)}}`, `@keyframes me{${stops(i => `translate${axis}(${+(len * i / 3).toFixed(1)}px)`)}}`);
+  steps.forEach((_, i) => css.push(`@keyframes t${i}{0%,${at0[i] - 3}%{opacity:.5}${at0[i]}%,96%{opacity:1}100%{opacity:.5}}`,
+    `@keyframes o${i}{0%,${at0[i] - 1}%{transform:scale(.4);opacity:0}${at0[i]}%{opacity:.9}${at0[i] + 8}%,100%{transform:scale(1);opacity:0}}`));
+  const col = [C.soft, C.sky, C.sun, C.mint];
+  const items = steps.map(([date, role, where], i) => {
+    const [x, y] = at(i), a = vertical ? 'start' : 'middle', tx = vertical ? x + 48 : x, ty = vertical ? y - size * .9 : y;
+    const ys = vertical ? [ty, ty + size * 1.35, ty + size * 2.6] : [y - 40, y + 62, y + 62 + size * 1.4];
+    return `<circle class="pop o${i}" cx="${x}" cy="${y}" r="34" fill="none" stroke="${col[i]}" stroke-width="4"/><g class="st t${i}" text-anchor="${a}"><circle cx="${x}" cy="${y}" r="13" fill="${col[i]}"/>` +
+      `<text x="${tx}" y="${ys[0]}" font-size="${size}" style="fill:${col[i]}" font-weight="600">${date}</text><text x="${tx}" y="${ys[1]}" font-size="${size * 1.06}" font-weight="600">${role}</text><text class="soft" x="${tx}" y="${ys[2]}" font-size="${size * .95}">${where}</text></g>`;
+  }).join('\n');
+  const bar = (c, f) => vertical ? `<rect class="${c}" x="${p0[0] - 3}" y="${p0[1]}" width="6" height="${len}" rx="3" fill="${f}"/>` : `<rect class="${c}" x="${p0[0]}" y="${p0[1] - 3}" width="${len}" height="6" rx="3" fill="${f}"/>`;
+  save(file, w, h, 'My path so far', `Timeline: ${steps.map(s => s.join(', ')).join('; ')}.`, css.join('\n'),
+`${bar('', C.line)}${bar('bar', C.red)}
+${items}
+<g class="me"><circle cx="${p0[0]}" cy="${p0[1]}" r="19" fill="${C.bg}" stroke="${C.red}" stroke-width="5"/><circle cx="${p0[0]}" cy="${p0[1]}" r="8" fill="${C.ink}"/></g>`);
 }
-
-requests({ file: 'requests.svg', w: 1200, h: 320, size: 19,
-  nodes: { a: [40, 36, 190, 92], b: [40, 164, 190, 92], api: [560, 90, 230, 112], db: [1000, 76, 160, 140] },
-  links: { a: [[230, 82], [560, 126]], b: [[230, 210], [560, 166]], line: [[790, 146], [1000, 146]], d1: [[790, 146], [1000, 146]], d2: [[790, 146], [1000, 146]] },
-  rest: { a: [325, 94.7], b: [345, 194.7] }, caption: [600, 296] });
-requests({ file: 'requests-narrow.svg', w: 640, h: 700, size: 25,
-  nodes: { a: [24, 26, 270, 110], b: [346, 26, 270, 110], api: [165, 300, 310, 120], db: [215, 506, 210, 136] },
-  links: { a: [[159, 136], [240, 300]], b: [[481, 136], [400, 300]], line: [[320, 420], [320, 506]], d1: [[320, 420], [320, 506]], d2: [[320, 420], [320, 506]] },
-  rest: { a: [186, 190.7], b: [454, 190.7] }, caption: [320, 682] });
+journey({ file: 'journey.svg', w: 1200, h: 250, at: i => [160 + i * 293, 104], size: 20 });
+journey({ file: 'journey-narrow.svg', w: 640, h: 600, at: i => [56, 78 + i * 146], size: 28, vertical: true });
