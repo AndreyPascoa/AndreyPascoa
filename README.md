@@ -1,56 +1,33 @@
-<a href="https://github.com/AndreyPascoa/production-scheduling-api">
-  <picture>
-    <source media="(max-width: 767px)" srcset="assets/editor-narrow.svg">
-    <img src="assets/editor.svg" width="100%" alt="Andrey Pascoa, Software Engineer. A code editor types the scheduling loop of the Production Scheduling API and a terminal runs its 18 tests, all passing.">
-  </picture>
-</a>
+<picture>
+  <source media="(max-width: 767px)" srcset="assets/hello-narrow.svg">
+  <img src="assets/hello.svg" width="100%" alt="Hi, I'm Andrey Pascoa. Illustration of a person with headphones coding at night, with lines about me being typed: Software Engineer from Sorocaba, Brazil; from IT apprentice to leading 5 developers; building with Java, C# and React; studying for an MBA at USP.">
+</picture>
 
-I'm a Mid-Level Software Engineer in Sorocaba, Brazil, working full stack with **Java / Spring Boot** and **C# / .NET**.
+## About me
 
-- **Now, at Primos Lar e Construção:** I build REST APIs in Java 21 with Spring Boot, model relational data and gather requirements directly with the store teams.
-- **Before, at Seiren do Brasil:** I went from IT apprentice to Mid-Level Software Engineer and led a team of 5 developers. I built the production scheduling system used by about 200 people, in C#/.NET and SQL Server. It recalculates the sequence in under 5 minutes when something stops.
+I started in IT in 2023 as an apprentice, helping people with their workstations and fixing internal systems. Two years later I was leading a team of 5 developers at the same company, and the production scheduling system I built there was used by about 200 people.
 
-[LinkedIn](https://www.linkedin.com/in/andrey-pascoa/) · [andrey.pascoa@gmail.com](mailto:andrey.pascoa@gmail.com)
+Today I'm a Mid-Level Software Engineer at Primos Lar e Construção. I talk directly with the store teams, understand what gets in their way and turn it into software.
 
-## Projects
+I have a degree in Systems Analysis and Development from FACENS, and I'm now studying for an MBA in Software Engineering at USP/Esalq.
 
-### [Production Scheduling API](https://github.com/AndreyPascoa/production-scheduling-api)
+## My path so far
 
-The code at the top comes from this API. It schedules orders across factory machines, respecting shifts and downtimes. When a machine breaks, it compares ways to replan, shows how many orders each one moves or delays, and lets the operator choose.
+<picture>
+  <source media="(max-width: 767px)" srcset="assets/journey-narrow.svg">
+  <img src="assets/journey.svg" width="100%" alt="Timeline: IT Apprentice at Seiren do Brasil in November 2023, Junior Software Engineer in January 2025, Mid-Level Software Engineer leading 5 developers in August 2025, and Mid-Level Software Engineer at Primos Lar e Construção since March 2026.">
+</picture>
 
-`Java 21` `Spring Boot` `JPA` `PostgreSQL` `JUnit 5` `Docker` `GitHub Actions`
+## What I work with
 
-### [Stock Transfer](https://github.com/AndreyPascoa/stock-transfer-api)
+Java, Spring Boot, C#, .NET, React, TypeScript, SQL Server, PostgreSQL, Docker and AWS.
 
-<a href="https://github.com/AndreyPascoa/stock-transfer-api">
-  <picture>
-    <source media="(max-width: 767px)" srcset="assets/requests-narrow.svg">
-    <img src="assets/requests.svg" width="100%" alt="Two managers approve transfers of the same stock at the same time. The API answers 200 OK to the first one and 409 Conflict to the second.">
-  </picture>
-</a>
+## Things I've built
 
-Full-stack app that moves stock between the stores of a retail chain. Approving a transfer reserves the units, and optimistic concurrency stops two managers from promising the same ones. It also suggests which store should supply each one below its minimum.
+- [Production Scheduling API](https://github.com/AndreyPascoa/production-scheduling-api): plans factory orders and helps the operator decide what to do when a machine stops.
+- [Stock Transfer](https://github.com/AndreyPascoa/stock-transfer-api): moves products between stores before one of them runs out.
+- [Process Scheduling Simulator](https://github.com/AndreyPascoa/Simulador_Processos): compares the ways an operating system can share the processor.
 
-`C#` `.NET 10` `ASP.NET Core` `EF Core` `SQL Server` `Next.js` `React` `TypeScript` `xUnit` `Playwright`
+## Let's talk
 
-### [Process Scheduling Simulator](https://github.com/AndreyPascoa/Simulador_Processos)
-
-Runs the same processes through FIFO, Round Robin and priority scheduling, then compares total time, average wait and response time.
-
-`C#` `.NET`
-
-## Tech stack
-
-| Area | Technologies |
-|------|--------------|
-| Back-end | Java 21, Spring Boot, C#, .NET, ASP.NET Core, Entity Framework Core |
-| Front-end | React, Next.js, TypeScript |
-| Databases | SQL Server, PostgreSQL, SQLite, DynamoDB |
-| Cloud and DevOps | Docker, GitHub Actions, AWS (Lambda, SNS, SQS) |
-| Testing | JUnit 5, MockMvc, xUnit, Playwright |
-
-## Education and certificates
-
-- MBA in Software Engineering, USP/Esalq (in progress)
-- Degree in Systems Analysis and Development, FACENS (2025)
-- [Software Engineer certificate](https://www.hackerrank.com/certificates/6a12b7dd29a2), HackerRank (2026)
+[Find me on LinkedIn](https://www.linkedin.com/in/andrey-pascoa/)
