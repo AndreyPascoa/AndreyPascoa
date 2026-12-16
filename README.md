@@ -1,40 +1,56 @@
-# Hi, I'm Andrey Pascoa
+<a href="https://github.com/AndreyPascoa/production-scheduling-api">
+  <picture>
+    <source media="(max-width: 767px)" srcset="assets/schedule-narrow.svg">
+    <img src="assets/schedule.svg" width="100%" alt="Andrey Pascoa, Software Engineer. Animated production schedule: machine 2 stops and the order waiting on it moves to machine 1.">
+  </picture>
+</a>
 
-Software Engineer working full stack with **Java / Spring Boot** and **C# / .NET**, based in Sorocaba, SP, Brazil.
+I'm a Mid-Level Software Engineer in Sorocaba, Brazil, working full stack with **Java / Spring Boot** and **C# / .NET**.
 
-I'm a Mid-Level Software Engineer at Primos Lar e Construção, where I build REST APIs in Java 21 with Spring Boot, Maven and Docker, model relational data and gather requirements directly with the store teams.
+- **Now, at Primos Lar e Construção:** I build REST APIs in Java 21 with Spring Boot, model relational data and gather requirements directly with the store teams.
+- **Before, at Seiren do Brasil:** I went from IT apprentice to Mid-Level Software Engineer and led a team of 5 developers. I built the production scheduling system used by about 200 people, in C#/.NET and SQL Server. It recalculates the sequence in under 5 minutes when something stops.
 
-Before that, at Seiren do Brasil, I went from IT apprentice to Junior and then Mid-Level Software Engineer, leading a team of 5 developers. I built a textile production scheduling system in C#/.NET and SQL Server that distributes operations across machines and replans when a machine stops.
+[LinkedIn](https://www.linkedin.com/in/andrey-pascoa/) · [andrey.pascoa@gmail.com](mailto:andrey.pascoa@gmail.com)
 
-## Tech Stack
+## Projects
+
+### [Production Scheduling API](https://github.com/AndreyPascoa/production-scheduling-api)
+
+The animation at the top is the problem this API solves. It schedules orders across factory machines, respecting shifts and downtimes. When a machine breaks, it compares ways to replan, shows how many orders each one moves or delays, and lets the operator choose.
+
+`Java 21` `Spring Boot` `JPA` `PostgreSQL` `JUnit 5` `Docker` `GitHub Actions`
+
+### [Stock Transfer](https://github.com/AndreyPascoa/stock-transfer-api)
+
+<a href="https://github.com/AndreyPascoa/stock-transfer-api">
+  <picture>
+    <source media="(max-width: 767px)" srcset="assets/transfer-narrow.svg">
+    <img src="assets/transfer.svg" width="100%" alt="Animated stock transfer: two units are requested, reserved on approval, shipped and received by the store below its minimum.">
+  </picture>
+</a>
+
+Full-stack app that moves stock between the stores of a retail chain. Approving a transfer reserves the units, and optimistic concurrency stops two managers from promising the same ones. It also suggests which store should supply each one below its minimum.
+
+`C#` `.NET 10` `ASP.NET Core` `EF Core` `SQL Server` `Next.js` `React` `TypeScript` `xUnit` `Playwright`
+
+### [Process Scheduling Simulator](https://github.com/AndreyPascoa/Simulador_Processos)
+
+Runs the same processes through FIFO, Round Robin and priority scheduling, then compares total time, average wait and response time.
+
+`C#` `.NET`
+
+## Tech stack
 
 | Area | Technologies |
 |------|--------------|
 | Back-end | Java 21, Spring Boot, C#, .NET, ASP.NET Core, Entity Framework Core |
-| Front-end | React, TypeScript |
+| Front-end | React, Next.js, TypeScript |
 | Databases | SQL Server, PostgreSQL, SQLite, DynamoDB |
-| Cloud and DevOps | Docker, GitHub Actions, AWS Lambda, SNS, SQS |
-| Testing | JUnit 5, MockMvc, xUnit |
+| Cloud and DevOps | Docker, GitHub Actions, AWS (Lambda, SNS, SQS) |
+| Testing | JUnit 5, MockMvc, xUnit, Playwright |
 
-## Featured Projects
+## Education and certificates
 
-### [Production Scheduling API](https://github.com/AndreyPascoa/production-scheduling-api) · Java 21 · Spring Boot
-
-Schedules production orders across factory machines, respecting each machine's shift and downtimes. When a machine breaks, it builds replanning options with the impact of each one and lets the operator choose.
-
-`Spring Boot` `JPA` `PostgreSQL` `JUnit 5` `Docker` `GitHub Actions`
-
-### [Stock Transfer API](https://github.com/AndreyPascoa/stock-transfer-api) · C# · .NET 10
-
-Manages stock transfers between the stores of a retail chain, from the request to the delivery. Reserves stock on approval, uses optimistic concurrency so the same units are never promised twice, and suggests which stores should replenish the ones below their minimum.
-
-`ASP.NET Core` `EF Core` `SQL Server` `xUnit` `Docker` `GitHub Actions`
-
-### [Process Scheduling Simulator](https://github.com/AndreyPascoa/Simulador_Processos) · C#
-
-Simulates CPU process scheduling algorithms and compares their results.
-
-## Contact
-
-- LinkedIn: [linkedin.com/in/andrey-pascoa](https://www.linkedin.com/in/andrey-pascoa/)
-- Email: [andrey.pascoa@gmail.com](mailto:andrey.pascoa@gmail.com)
+- MBA in Software Engineering, USP/Esalq (in progress)
+- Degree in Systems Analysis and Development, FACENS (2025)
+- [Software Engineer certificate](https://www.hackerrank.com/certificates/6a12b7dd29a2), HackerRank (2026)
