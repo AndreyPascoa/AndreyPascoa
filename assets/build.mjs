@@ -1,119 +1,146 @@
 // Generates the animated SVGs used in the profile README: node assets/build.mjs
 import { writeFileSync } from 'node:fs';
 
-const FONT = `font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif`;
-const svg = (w, h, title, desc, css, body) =>
+const C = { bg: '#12151d', win: '#1b1f2a', bar: '#252a37', line: '#3a4152', ink: '#e8ebf2', soft: '#a3acbf', dim: '#6b7489',
+  key: '#ff8fa3', type: '#ffd479', call: '#8ecbff', ok: '#7ee2a0', bad: '#ff8a7a' };
+const MONO = `ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace`;
+const SANS = `'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif`;
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const save = (file, w, h, title, desc, css, body) => writeFileSync(new URL(file, import.meta.url),
 `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-labelledby="t d">
 <title id="t">${title}</title>
 <desc id="d">${desc}</desc>
 <style>
-text{${FONT}}
+text{font-family:${SANS};fill:${C.ink}}.m,.m text{font-family:${MONO}}.soft{fill:${C.soft}}.dim{fill:${C.dim}}
+.key{fill:${C.key}}.type{fill:${C.type}}.call{fill:${C.call}}.ok{fill:${C.ok}}.bad{fill:${C.bad}}
 ${css}
 </style>
+<rect width="${w}" height="${h}" rx="14" fill="${C.bg}"/>
 ${body}
 </svg>
-`;
+`);
+const pct = n => +n.toFixed(2) + '%';
 
-// Production schedule: machine 2 stops and the order it was about to run moves to machine 1.
-function schedule({ file, w, h, unit, x0, y0, row, bar, label, small, intro }) {
-  const X = u => x0 + u * unit, Y = m => y0 + m * row;
-  const order = (cls, name, m, from, to) =>
-    `<g class="${cls}"><rect x="${X(from) + 2}" y="${Y(m)}" width="${(to - from) * unit - 4}" height="${bar}" rx="5"/>` +
-    `<text x="${X(from) + 14}" y="${Y(m) + bar / 2 + small * .35}" font-size="${small}" font-weight="600">${name}</text></g>`;
-  const lanes = [0, 1, 2].map(m =>
-    `<rect class="lane" x="${x0}" y="${Y(m)}" width="${12 * unit}" height="${bar}" rx="5"/>` +
-    `<text class="soft" x="${x0 - 14}" y="${Y(m) + bar / 2 + small * .35}" font-size="${small}" text-anchor="end">${label} ${m + 1}</text>`).join('\n');
-  const dx = 3 * unit, dy = -row, sy = Y(3) + small * .9;
-  const css = `
-.lane{fill:#2c3bc9}.soft{fill:#c9d1ff}.name{fill:#fff}
-.a rect{fill:#dfe4ff}.a text{fill:#141c6b}
-.e{transform:translate(${dx}px,${dy}px)}.e rect{fill:#ffd84d}.e text{fill:#141c6b}
-.stop rect{fill:#ff6b57}.stop text{fill:#2a0b06}
-.head line{stroke:#fff;stroke-width:3}.head .edge{stroke:#141c6b;stroke-width:9}
-.head{transform:translateX(${4 * unit}px)}
-.s text{fill:#fff}.s1,.s2{opacity:0}
-@media (prefers-reduced-motion:no-preference){
-.e{animation:e 13s ease-in-out infinite}.stop{animation:stop 13s linear infinite}
-.head{animation:head 13s linear infinite}.scene{animation:scene 13s linear infinite}
-.s1{animation:s1 13s linear infinite}.s2{animation:s2 13s linear infinite}.s3{animation:s3 13s linear infinite}
-}
-@keyframes head{0%,3%{transform:translateX(0)}30%,60%{transform:translateX(${4 * unit}px)}92%,100%{transform:translateX(${12 * unit}px)}}
-@keyframes stop{0%,30%{opacity:0}33%,100%{opacity:1}}
-@keyframes e{0%,43%{transform:translate(0,0)}53%,100%{transform:translate(${dx}px,${dy}px)}}
-@keyframes scene{0%{opacity:0}3%,94%{opacity:1}98%,100%{opacity:0}}
-@keyframes s1{0%,30%{opacity:1}31%,100%{opacity:0}}
-@keyframes s2{0%,31%{opacity:0}32%,47%{opacity:1}48%,100%{opacity:0}}
-@keyframes s3{0%,48%{opacity:0}50%,100%{opacity:1}}`;
-  const status = (c, t) => `<g class="s ${c}"><text x="${x0}" y="${sy}" font-size="${small * 1.1}" font-weight="600">${t}</text></g>`;
-  const body = `<rect width="${w}" height="${h}" rx="14" fill="#1d2bb8"/>
-${intro}
-${lanes}
+// Small highlighter for the Java excerpt.
+const paint = code => esc(code).replace(/\b(for|return)\b|\b(ProductionOrder|Assignment)\b|\b(\w+)(?=\()/g,
+  (m, k, t) => `<tspan class="${k ? 'key' : t ? 'type' : 'call'}">${m}</tspan>`);
+
+// Editor typing the scheduling loop of production-scheduling-api, then its tests running.
+function editor({ file, w, h, win, size, lead, code, results, intro }) {
+  const cw = size * .605, pad = 22, barH = lead * 1.45, [x, y, ww, wh] = win;
+  const left = x + pad + cw * 3, top = y + barH + lead * 1.15, T = 16;
+  const css = [], rows = [];
+  let t = 4;
+  const typed = (text, html, tx, ty, speed) => {
+    const i = rows.length, n = text.length, end = t + n * speed, dist = n * cw + 8;
+    css.push(`.c${i}{transform:translateX(${ww}px)}`,
+      `@keyframes c${i}{0%,${pct(t)}{transform:translateX(0);animation-timing-function:steps(${n})}${pct(end)}{transform:translateX(${dist.toFixed(1)}px);animation-timing-function:step-end}${pct(end + .6)},100%{transform:translateX(${ww}px)}}`,
+      `@keyframes k${i}{0%,${pct(t - .01)}{opacity:0}${pct(t)},${pct(end + .59)}{opacity:1}${pct(end + .6)},100%{opacity:0}}`);
+    rows.push(`<text x="${tx}" y="${ty}" font-size="${size}">${html}</text>` +
+      `<g class="c c${i}"><rect x="${tx - 2}" y="${ty - size * 1.05}" width="${ww}" height="${size * 1.45}" fill="${C.win}"/>` +
+      `<rect class="k" style="animation-name:k${i}" x="${tx}" y="${ty - size * .9}" width="${cw}" height="${size * 1.15}" fill="${C.ink}"/></g>`);
+    css.push(`.c${i}{--n:c${i}}`);
+    t = end + .6;
+  };
+  code.forEach(([indent, text], i) => {
+    rows.gutter = (rows.gutter || '') + `<text class="dim" x="${x + pad + cw * 1.4}" y="${top + i * lead}" font-size="${size}" text-anchor="end">${i + 1}</text>`;
+    typed(text, paint(text), left + indent * cw, top + i * lead, .16);
+  });
+  const ty = top + (code.length - .45) * lead, cmdY = ty + lead * 1.25;
+  t += 3;
+  rows.push(''); // keeps ids unique after the prompt
+  typed('mvn test', 'mvn test', x + pad + cw * 2, cmdY, .5);
+  const out = results.map(([cls, text], i) => {
+    const at = t + 4 + i * 2.5;
+    css.push(`@keyframes o${i}{0%,${pct(at)}{opacity:0}${pct(at + .3)},100%{opacity:1}}`);
+    return `<text class="o ${cls}" style="animation-name:o${i}" x="${x + pad}" y="${cmdY + (i + 1) * lead}" font-size="${size}">${text}</text>`;
+  }).join('\n');
+  css.push(`.k{opacity:0}
+@media (prefers-reduced-motion:no-preference){.c{animation:var(--n) ${T}s infinite}.k,.o{animation-duration:${T}s;animation-iteration-count:infinite}.scene{animation:scene ${T}s linear infinite}}
+@media (prefers-reduced-motion:reduce){.k,.o{animation:none!important}}
+@keyframes scene{0%,96%{opacity:1}98.5%{opacity:0}99.9%{opacity:0}100%{opacity:1}}`);
+  const r = size * .33, cy = y + barH / 2;
+  save(file, w, h, 'Andrey Pascoa, Software Engineer',
+    'A code editor types the scheduling loop of the Production Scheduling API and a terminal runs its 18 tests, all passing.', css.join('\n'),
+`${intro}
+<clipPath id="w"><rect x="${x}" y="${y}" width="${ww}" height="${wh}" rx="10"/></clipPath>
+<g class="m" clip-path="url(#w)">
+<rect x="${x}" y="${y}" width="${ww}" height="${wh}" fill="${C.win}"/>
+<rect x="${x}" y="${y}" width="${ww}" height="${barH}" fill="${C.bar}"/>
+${['#ff6b5e', '#f5bf4f', '#61c554'].map((f, i) => `<circle cx="${x + pad + r + i * r * 3.2}" cy="${cy}" r="${r}" fill="${f}"/>`).join('')}
+<text class="soft" x="${x + pad + r * 12}" y="${cy + size * .33}" font-size="${size * .92}">EarliestFinishScheduler.java</text>
+${rows.gutter}
 <g class="scene">
-${order('a', 'Order A', 0, 0, 4)}
-${order('a', 'Order D', 0, 4, 7)}
-${order('a', 'Order B', 1, 0, 4)}
-${order('a', 'Order G', 1, 9, 12)}
-${order('a', 'Order C', 2, 0, 6)}
-${order('a', 'Order F', 2, 6, 10)}
-${order('e', 'Order E', 1, 4, 8)}
-${order('stop', 'Stopped', 1, 4, 9)}
-<g class="head">${["edge", "core"].map(c => `<line class="${c}" x1="${x0}" x2="${x0}" y1="${y0 - 10}" y2="${Y(2) + bar + 10}"/>`).join("")}</g>
-${status('s1', 'Running to plan')}
-${status('s2', 'Machine 2 stopped')}
-${status('s3', 'Order E moved to machine 1')}
-</g>`;
-  // The order waiting on machine 2 has to stay visible above the stopped block while it moves.
-  const stop = order('stop', 'Stopped', 1, 4, 9), e = order('e', 'Order E', 1, 4, 8);
-  writeFileSync(new URL(file, import.meta.url), svg(w, h, 'Andrey Pascoa, Software Engineer',
-    'Animated production schedule: machine 2 stops and the order waiting on it moves to machine 1.', css,
-    body.replace(`${e}\n${stop}`, `${stop}\n${e}`)));
+${rows.filter(Boolean).join('\n')}
+${out}
+</g>
+<line x1="${x}" x2="${x + ww}" y1="${ty}" y2="${ty}" stroke="${C.line}" stroke-width="2"/>
+<text class="ok" x="${x + pad}" y="${cmdY}" font-size="${size}">$</text>
+</g>
+<rect x="${x}" y="${y}" width="${ww}" height="${wh}" rx="10" fill="none" stroke="${C.line}" stroke-width="2"/>`);
 }
 
-schedule({ file: 'schedule.svg', w: 1200, h: 360, unit: 41, x0: 670, y0: 72, row: 70, bar: 54, label: 'Machine', small: 20,
-  intro: `<text class="name" x="52" y="150" font-size="62" font-weight="700">Andrey Pascoa</text>
-<text class="name" x="54" y="202" font-size="32">Software Engineer</text>
-<text class="soft" x="54" y="250" font-size="23">Java and Spring Boot, C# and .NET</text>` });
-schedule({ file: 'schedule-narrow.svg', w: 640, h: 590, unit: 43, x0: 96, y0: 236, row: 90, bar: 70, label: 'M', small: 29,
-  intro: `<text class="name" x="34" y="84" font-size="62" font-weight="700">Andrey Pascoa</text>
-<text class="name" x="36" y="134" font-size="37">Software Engineer</text>
-<text class="soft" x="36" y="182" font-size="30">Java and Spring Boot, C# and .NET</text>` });
+editor({ file: 'editor.svg', w: 1200, h: 448, win: [520, 28, 652, 392], size: 18.5, lead: 27,
+  code: [[0, 'for (ProductionOrder order : sortByPriority(orders)) {'], [4, 'Assignment assignment = findEarliestFinish('],
+    [8, 'order, machines, downtimes, nextFreeTime);'], [4, 'nextFreeTime.put('], [8, 'assignment.machine().getId(), assignment.end());'],
+    [4, 'assignments.add(assignment);'], [0, '}'], [0, 'return assignments;']],
+  results: [['soft', 'Tests run: 18, Failures: 0, Errors: 0, Skipped: 0'], ['ok', 'BUILD SUCCESS']],
+  intro: `<text x="48" y="196" font-size="60" font-weight="700">Andrey Pascoa</text>
+<text x="50" y="246" font-size="31">Software Engineer</text>
+<text class="soft" x="50" y="292" font-size="22">Java and Spring Boot, C# and .NET</text>` });
+editor({ file: 'editor-narrow.svg', w: 640, h: 824, win: [18, 206, 604, 600], size: 22.5, lead: 35,
+  code: [[0, 'for (ProductionOrder order'], [8, ': sortByPriority(orders)) {'], [4, 'Assignment assignment ='], [6, 'findEarliestFinish(order,'],
+    [8, 'machines, downtimes,'], [8, 'nextFreeTime);'], [4, 'nextFreeTime.put('], [6, 'assignment.machine().getId(),'], [6, 'assignment.end());'],
+    [4, 'assignments.add(assignment);'], [0, '}']],
+  results: [['soft', 'Tests run: 18, Failures: 0, Errors: 0'], ['ok', 'BUILD SUCCESS']],
+  intro: `<text x="30" y="84" font-size="62" font-weight="700">Andrey Pascoa</text>
+<text x="32" y="132" font-size="36">Software Engineer</text>
+<text class="soft" x="32" y="176" font-size="29">Java and Spring Boot, C# and .NET</text>` });
 
-// Stock transfer: units are reserved on approval, leave the origin and arrive at the other store.
-function transfer({ file, w, h, box, gap, ax, bx, y, size, steps, from, to }) {
-  const p = box + gap, names = ['Requested', 'Approved', 'In transit', 'Received'], widths = [4.6, 4.45, 4.15, 4.1];
-  const at = (x, i) => `x="${x + i * p}" y="${y}" width="${box}" height="${box}" rx="5"`;
-  const slot = (x, i) => `x="${x + i * p + 2}" y="${y + 2}" width="${box - 4}" height="${box - 4}" rx="4"`;
-  const dx = bx + p - (ax + 3 * p);
-  const css = `
-text{fill:#141c6b}.box{fill:#1d2bb8}.slot{fill:none;stroke:#141c6b;stroke-width:3;stroke-dasharray:7 6}
-.move{transform:translateX(${dx}px)}.move rect{fill:#1d2bb8}
-.road{stroke:#141c6b;stroke-width:3;stroke-dasharray:3 9;stroke-linecap:round}
-.off{opacity:.8}.on{opacity:0}.on.k3{opacity:1}
-@media (prefers-reduced-motion:no-preference){
-.move{animation:move 11s ease-in-out infinite}.move rect{animation:paint 11s linear infinite}
-${names.map((_, i) => `.k${i}{animation:k${i} 11s linear infinite}`).join('')}
-}
-@keyframes move{0%{transform:translateX(0);opacity:0}4%,46%{transform:translateX(0);opacity:1}68%,94%{transform:translateX(${dx}px);opacity:1}99%,100%{transform:translateX(${dx}px);opacity:0}}
-@keyframes paint{0%,22%{fill:#1d2bb8}24%,70%{fill:#e8432c}73%,100%{fill:#1d2bb8}}
-@keyframes k0{0%,22%{opacity:1}23%,100%{opacity:0}}
-@keyframes k1{0%,22%{opacity:0}23%,46%{opacity:1}47%,100%{opacity:0}}
-@keyframes k2{0%,46%{opacity:0}47%,69%{opacity:1}70%,100%{opacity:0}}
-@keyframes k3{0%,69%{opacity:0}70%,100%{opacity:1}}`;
-  const body = `<rect width="${w}" height="${h}" rx="14" fill="#ffd84d"/>
-<text x="${ax}" y="${y - size * .8}" font-size="${size}" font-weight="600">${from}</text>
-<text x="${bx}" y="${y - size * .8}" font-size="${size}" font-weight="600">${to}</text>
-<line class="road" x1="${ax + 5 * p + 4}" x2="${bx - 16}" y1="${y + box / 2}" y2="${y + box / 2}"/>
-${[0, 1, 2].map(i => `<rect class="box" ${at(ax, i)}/>`).join('')}
-${[3, 4].map(i => `<rect class="slot" ${slot(ax, i)}/>`).join('')}
-<rect class="box" ${at(bx, 0)}/>${[1, 2].map(i => `<rect class="slot" ${slot(bx, i)}/>`).join('')}
-<g class="move">${[3, 4].map(i => `<rect ${at(ax, i)}/>`).join('')}</g>
-${names.map((n, i) => { const [x, sy] = steps(i);
-    return `<text class="off" x="${x}" y="${sy}" font-size="${size}">${n}</text>` +
-      `<g class="on k${i}"><rect x="${x - 14}" y="${sy - size * 1.15}" width="${widths[i] * size + 28}" height="${size * 1.65}" rx="6" fill="#1d2bb8"/>` +
-      `<text x="${x}" y="${sy}" font-size="${size}" style="fill:#fff">${n}</text></g>`; }).join('\n')}`;
-  writeFileSync(new URL(file, import.meta.url), svg(w, h, 'Stock transfer between two stores',
-    'Animated transfer: two units are requested, reserved on approval, shipped and received by the store below its minimum.', css, body));
+// Two approvals of the same stock: the row version lets only the first one through.
+function requests({ file, w, h, size, nodes, links, rest, caption }) {
+  const T = 13, css = [], { a, b, api, db } = nodes, pw = n => n * size * .605 + 26, ph = size * 1.8;
+  const pill = (id, text, cls, from, to, t0, t1, stay) => {
+    const wd = pw(text.length), [x0, y0] = from, [x1, y1] = to, dx = x1 - x0, dy = y1 - y0;
+    css.push(`.${id}{transform:translate(${dx}px,${dy}px);opacity:${stay ? 1 : 0}}`,
+      `@keyframes ${id}{0%,${t0}%{transform:translate(0,0);opacity:0}${t0 + 2}%{transform:translate(0,0);opacity:1}${t1}%{transform:translate(${dx}px,${dy}px);opacity:1}${stay ? '95%' : pct(t1 + 2)}{transform:translate(${dx}px,${dy}px);opacity:${stay ? 1 : 0}}${stay ? '98%,' : ''}100%{transform:translate(${dx}px,${dy}px);opacity:0}}`);
+    return `<g class="p ${id}" style="animation-name:${id}"><rect x="${x0 - wd / 2}" y="${y0 - ph / 2}" width="${wd}" height="${ph}" rx="6" fill="${C.bg}" stroke="${C[cls] || C.ink}" stroke-width="2"/>` +
+      `<text class="${cls}" x="${x0}" y="${y0 + size * .34}" font-size="${size}" text-anchor="middle">${text}</text></g>`;
+  };
+  const show = (id, t0, t1, last) => css.push(`.${id}{opacity:${last ? 1 : 0}}`,
+    `@keyframes ${id}{${t0 ? `0%,${t0}%{opacity:0}` : ''}${t0 ? pct(t0 + 1) : '0%'},${t1}%{opacity:1}${last ? '' : `${pct(t1 + 1)},100%{opacity:0}`}}`);
+  const box = ([x, y, bw, bh], title, sub) => `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="10" fill="${C.win}" stroke="${C.line}" stroke-width="2"/>` +
+    `<text x="${x + bw / 2}" y="${y + bh / 2 - size * .25}" font-size="${size * 1.1}" font-weight="600" text-anchor="middle">${title}</text>` +
+    `<text class="soft m" x="${x + bw / 2}" y="${y + bh / 2 + size * 1.15}" font-size="${size * .92}" text-anchor="middle">${sub}</text>`;
+  const [dx, dy, dw, dh] = db, e = dh * .13, mid = dx + dw / 2;
+  show('v1', 0, 45); show('v2', 45, 100, true); show('s1', 0, 44); show('s2', 45, 100, true);
+  const ver = (id, n) => `<text class="m v ${id}" style="animation-name:${id}" x="${mid}" y="${dy + dh / 2 + size * 1.5}" font-size="${size * .92}" text-anchor="middle">Version = ${n}</text>`;
+  const cap = (id, text) => `<text class="soft v ${id}" style="animation-name:${id}" x="${caption[0]}" y="${caption[1]}" font-size="${size}" text-anchor="middle">${text}</text>`;
+  const pills = [
+    pill('q1', 'POST approve', '', links.a[0], links.a[1], 5, 20), pill('q2', 'POST approve', '', links.b[0], links.b[1], 8, 23),
+    pill('u1', 'Version = 1', '', links.d1[0], links.d1[1], 27, 42), pill('u2', 'Version = 1', '', links.d2[0], links.d2[1], 34, 49),
+    pill('r1', '200 OK', 'ok', links.a[1], rest.a, 52, 66, true), pill('r2', '409 Conflict', 'bad', links.b[1], rest.b, 57, 71, true)];
+  css.push(`.l{stroke:${C.line};stroke-width:2;stroke-dasharray:6 7}
+@media (prefers-reduced-motion:no-preference){.p,.v{animation-duration:${T}s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}}
+@media (prefers-reduced-motion:reduce){.p,.v{animation:none!important}}`);
+  const line = ([[x1, y1], [x2, y2]]) => `<line class="l" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+  save(file, w, h, 'Optimistic concurrency in Stock Transfer',
+    'Two managers approve transfers of the same stock at the same time. The API saves the first one and answers 200 OK; the second one gets 409 Conflict.', css.join('\n'),
+`${[links.a, links.b, links.line].map(line).join('')}
+<g class="m">${pills.join('\n')}</g>
+${box(a, 'Manager A', 'Next.js')}${box(b, 'Manager B', 'Next.js')}${box(api, 'Stock Transfer API', 'ASP.NET Core')}
+<path d="M${dx} ${dy + e}v${dh - 2 * e}a${dw / 2} ${e} 0 0 0 ${dw} 0v-${dh - 2 * e}" fill="${C.win}" stroke="${C.line}" stroke-width="2"/>
+<ellipse cx="${mid}" cy="${dy + e}" rx="${dw / 2}" ry="${e}" fill="${C.bar}" stroke="${C.line}" stroke-width="2"/>
+<text x="${mid}" y="${dy + dh / 2 + size * .1}" font-size="${size * 1.1}" font-weight="600" text-anchor="middle">SQL Server</text>
+${ver('v1', 1)}${ver('v2', 2)}
+${cap('s1', 'Two managers approve the same stock')}${cap('s2', 'Only the first approval is saved')}`);
 }
 
-transfer({ file: 'transfer.svg', w: 1200, h: 230, box: 58, gap: 12, ax: 52, bx: 880, y: 76, size: 21, from: 'Store with surplus', to: 'Store below minimum', steps: i => [66 + i * 276, 190] });
-transfer({ file: 'transfer-narrow.svg', w: 640, h: 330, box: 44, gap: 8, ax: 30, bx: 366, y: 84, size: 28, from: 'Surplus', to: 'Below minimum', steps: i => [44 + (i % 2) * 336, 198 + (i >> 1) * 66] });
+requests({ file: 'requests.svg', w: 1200, h: 320, size: 19,
+  nodes: { a: [40, 36, 190, 92], b: [40, 164, 190, 92], api: [560, 90, 230, 112], db: [1000, 76, 160, 140] },
+  links: { a: [[230, 82], [560, 126]], b: [[230, 210], [560, 166]], line: [[790, 146], [1000, 146]], d1: [[790, 146], [1000, 146]], d2: [[790, 146], [1000, 146]] },
+  rest: { a: [325, 94.7], b: [345, 194.7] }, caption: [600, 296] });
+requests({ file: 'requests-narrow.svg', w: 640, h: 700, size: 25,
+  nodes: { a: [24, 26, 270, 110], b: [346, 26, 270, 110], api: [165, 300, 310, 120], db: [215, 506, 210, 136] },
+  links: { a: [[159, 136], [240, 300]], b: [[481, 136], [400, 300]], line: [[320, 420], [320, 506]], d1: [[320, 420], [320, 506]], d2: [[320, 420], [320, 506]] },
+  rest: { a: [186, 190.7], b: [454, 190.7] }, caption: [320, 682] });

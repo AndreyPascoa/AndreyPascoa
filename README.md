@@ -1,7 +1,7 @@
 <a href="https://github.com/AndreyPascoa/production-scheduling-api">
   <picture>
-    <source media="(max-width: 767px)" srcset="assets/schedule-narrow.svg">
-    <img src="assets/schedule.svg" width="100%" alt="Andrey Pascoa, Software Engineer. Animated production schedule: machine 2 stops and the order waiting on it moves to machine 1.">
+    <source media="(max-width: 767px)" srcset="assets/editor-narrow.svg">
+    <img src="assets/editor.svg" width="100%" alt="Andrey Pascoa, Software Engineer. A code editor types the scheduling loop of the Production Scheduling API and a terminal runs its 18 tests, all passing.">
   </picture>
 </a>
 
@@ -16,7 +16,7 @@ I'm a Mid-Level Software Engineer in Sorocaba, Brazil, working full stack with *
 
 ### [Production Scheduling API](https://github.com/AndreyPascoa/production-scheduling-api)
 
-The animation at the top is the problem this API solves. It schedules orders across factory machines, respecting shifts and downtimes. When a machine breaks, it compares ways to replan, shows how many orders each one moves or delays, and lets the operator choose.
+The code at the top comes from this API. It schedules orders across factory machines, respecting shifts and downtimes. When a machine breaks, it compares ways to replan, shows how many orders each one moves or delays, and lets the operator choose.
 
 `Java 21` `Spring Boot` `JPA` `PostgreSQL` `JUnit 5` `Docker` `GitHub Actions`
 
@@ -24,8 +24,8 @@ The animation at the top is the problem this API solves. It schedules orders acr
 
 <a href="https://github.com/AndreyPascoa/stock-transfer-api">
   <picture>
-    <source media="(max-width: 767px)" srcset="assets/transfer-narrow.svg">
-    <img src="assets/transfer.svg" width="100%" alt="Animated stock transfer: two units are requested, reserved on approval, shipped and received by the store below its minimum.">
+    <source media="(max-width: 767px)" srcset="assets/requests-narrow.svg">
+    <img src="assets/requests.svg" width="100%" alt="Two managers approve transfers of the same stock at the same time. The API answers 200 OK to the first one and 409 Conflict to the second.">
   </picture>
 </a>
 

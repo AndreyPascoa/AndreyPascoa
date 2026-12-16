@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 824" width="640" height="824" role="img" aria-labelledby="t d">
+<title id="t">Andrey Pascoa, Software Engineer</title>
+<desc id="d">A code editor types the scheduling loop of the Production Scheduling API and a terminal runs its 18 tests, all passing.</desc>
+<style>
+text{font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e8ebf2}.m,.m text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}.soft{fill:#a3acbf}.dim{fill:#6b7489}
+.key{fill:#ff8fa3}.type{fill:#ffd479}.call{fill:#8ecbff}.ok{fill:#7ee2a0}.bad{fill:#ff8a7a}
+.c0{transform:translateX(604px)}
+@keyframes c0{0%,4%{transform:translateX(0);animation-timing-function:steps(26)}8.16%{transform:translateX(361.9px);animation-timing-function:step-end}8.76%,100%{transform:translateX(604px)}}
+@keyframes k0{0%,3.99%{opacity:0}4%,8.75%{opacity:1}8.76%,100%{opacity:0}}
+.c0{--n:c0}
+.c1{transform:translateX(604px)}
+@keyframes c1{0%,8.76%{transform:translateX(0);animation-timing-function:steps(27)}13.08%{transform:translateX(375.5px);animation-timing-function:step-end}13.68%,100%{transform:translateX(604px)}}
+@keyframes k1{0%,8.75%{opacity:0}8.76%,13.67%{opacity:1}13.68%,100%{opacity:0}}
+.c1{--n:c1}
+.c2{transform:translateX(604px)}
+@keyframes c2{0%,13.68%{transform:translateX(0);animation-timing-function:steps(23)}17.36%{transform:translateX(321.1px);animation-timing-function:step-end}17.96%,100%{transform:translateX(604px)}}
+@keyframes k2{0%,13.67%{opacity:0}13.68%,17.95%{opacity:1}17.96%,100%{opacity:0}}
+.c2{--n:c2}
+.c3{transform:translateX(604px)}
+@keyframes c3{0%,17.96%{transform:translateX(0);animation-timing-function:steps(25)}21.96%{transform:translateX(348.3px);animation-timing-function:step-end}22.56%,100%{transform:translateX(604px)}}
+@keyframes k3{0%,17.95%{opacity:0}17.96%,22.55%{opacity:1}22.56%,100%{opacity:0}}
+.c3{--n:c3}
+.c4{transform:translateX(604px)}
+@keyframes c4{0%,22.56%{transform:translateX(0);animation-timing-function:steps(20)}25.76%{transform:translateX(280.3px);animation-timing-function:step-end}26.36%,100%{transform:translateX(604px)}}
+@keyframes k4{0%,22.55%{opacity:0}22.56%,26.35%{opacity:1}26.36%,100%{opacity:0}}
+.c4{--n:c4}
+.c5{transform:translateX(604px)}
+@keyframes c5{0%,26.36%{transform:translateX(0);animation-timing-function:steps(14)}28.6%{transform:translateX(198.6px);animation-timing-function:step-end}29.2%,100%{transform:translateX(604px)}}
+@keyframes k5{0%,26.35%{opacity:0}26.36%,29.19%{opacity:1}29.2%,100%{opacity:0}}
+.c5{--n:c5}
+.c6{transform:translateX(604px)}
+@keyframes c6{0%,29.2%{transform:translateX(0);animation-timing-function:steps(17)}31.92%{transform:translateX(239.4px);animation-timing-function:step-end}32.52%,100%{transform:translateX(604px)}}
+@keyframes k6{0%,29.19%{opacity:0}29.2%,32.51%{opacity:1}32.52%,100%{opacity:0}}
+.c6{--n:c6}
+.c7{transform:translateX(604px)}
+@keyframes c7{0%,32.52%{transform:translateX(0);animation-timing-function:steps(29)}37.16%{transform:translateX(402.8px);animation-timing-function:step-end}37.76%,100%{transform:translateX(604px)}}
+@keyframes k7{0%,32.51%{opacity:0}32.52%,37.75%{opacity:1}37.76%,100%{opacity:0}}
+.c7{--n:c7}
+.c8{transform:translateX(604px)}
+@keyframes c8{0%,37.76%{transform:translateX(0);animation-timing-function:steps(18)}40.64%{transform:translateX(253.0px);animation-timing-function:step-end}41.24%,100%{transform:translateX(604px)}}
+@keyframes k8{0%,37.75%{opacity:0}37.76%,41.23%{opacity:1}41.24%,100%{opacity:0}}
+.c8{--n:c8}
+.c9{transform:translateX(604px)}
+@keyframes c9{0%,41.24%{transform:translateX(0);animation-timing-function:steps(28)}45.72%{transform:translateX(389.1px);animation-timing-function:step-end}46.32%,100%{transform:translateX(604px)}}
+@keyframes k9{0%,41.23%{opacity:0}41.24%,46.31%{opacity:1}46.32%,100%{opacity:0}}
+.c9{--n:c9}
+.c10{transform:translateX(604px)}
+@keyframes c10{0%,46.32%{transform:translateX(0);animation-timing-function:steps(1)}46.48%{transform:translateX(21.6px);animation-timing-function:step-end}47.08%,100%{transform:translateX(604px)}}
+@keyframes k10{0%,46.31%{opacity:0}46.32%,47.07%{opacity:1}47.08%,100%{opacity:0}}
+.c10{--n:c10}
+.c12{transform:translateX(604px)}
+@keyframes c12{0%,50.08%{transform:translateX(0);animation-timing-function:steps(8)}54.08%{transform:translateX(116.9px);animation-timing-function:step-end}54.68%,100%{transform:translateX(604px)}}
+@keyframes k12{0%,50.07%{opacity:0}50.08%,54.67%{opacity:1}54.68%,100%{opacity:0}}
+.c12{--n:c12}
+@keyframes o0{0%,58.68%{opacity:0}58.98%,100%{opacity:1}}
+@keyframes o1{0%,61.18%{opacity:0}61.48%,100%{opacity:1}}
+.k{opacity:0}
+@media (prefers-reduced-motion:no-preference){.c{animation:var(--n) 16s infinite}.k,.o{animation-duration:16s;animation-iteration-count:infinite}.scene{animation:scene 16s linear infinite}}
+@media (prefers-reduced-motion:reduce){.k,.o{animation:none!important}}
+@keyframes scene{0%,96%{opacity:1}98.5%{opacity:0}99.9%{opacity:0}100%{opacity:1}}
+</style>
+<rect width="640" height="824" rx="14" fill="#12151d"/>
+<text x="30" y="84" font-size="62" font-weight="700">Andrey Pascoa</text>
+<text x="32" y="132" font-size="36">Software Engineer</text>
+<text class="soft" x="32" y="176" font-size="29">Java and Spring Boot, C# and .NET</text>
+<clipPath id="w"><rect x="18" y="206" width="604" height="600" rx="10"/></clipPath>
+<g class="m" clip-path="url(#w)">
+<rect x="18" y="206" width="604" height="600" fill="#1b1f2a"/>
+<rect x="18" y="206" width="604" height="50.75" fill="#252a37"/>
+<circle cx="47.425" cy="231.375" r="7.425000000000001" fill="#ff6b5e"/><circle cx="71.185" cy="231.375" r="7.425000000000001" fill="#f5bf4f"/><circle cx="94.94500000000001" cy="231.375" r="7.425000000000001" fill="#61c554"/>
+<text class="soft" x="129.10000000000002" y="238.8" font-size="20.7">EarliestFinishScheduler.java</text>
+<text class="dim" x="59.0575" y="297" font-size="22.5" text-anchor="end">1</text><text class="dim" x="59.0575" y="332" font-size="22.5" text-anchor="end">2</text><text class="dim" x="59.0575" y="367" font-size="22.5" text-anchor="end">3</text><text class="dim" x="59.0575" y="402" font-size="22.5" text-anchor="end">4</text><text class="dim" x="59.0575" y="437" font-size="22.5" text-anchor="end">5</text><text class="dim" x="59.0575" y="472" font-size="22.5" text-anchor="end">6</text><text class="dim" x="59.0575" y="507" font-size="22.5" text-anchor="end">7</text><text class="dim" x="59.0575" y="542" font-size="22.5" text-anchor="end">8</text><text class="dim" x="59.0575" y="577" font-size="22.5" text-anchor="end">9</text><text class="dim" x="59.0575" y="612" font-size="22.5" text-anchor="end">10</text><text class="dim" x="59.0575" y="647" font-size="22.5" text-anchor="end">11</text>
+<g class="scene">
+<text x="80.8375" y="297" font-size="22.5"><tspan class="key">for</tspan> (<tspan class="type">ProductionOrder</tspan> order</text><g class="c c0"><rect x="78.8375" y="273.375" width="604" height="32.625" fill="#1b1f2a"/><rect class="k" style="animation-name:k0" x="80.8375" y="276.75" width="13.612499999999999" height="25.874999999999996" fill="#e8ebf2"/></g>
+<text x="189.7375" y="332" font-size="22.5">: <tspan class="call">sortByPriority</tspan>(orders)) {</text><g class="c c1"><rect x="187.7375" y="308.375" width="604" height="32.625" fill="#1b1f2a"/><rect class="k" style="animation-name:k1" x="189.7375" y="311.75" width="13.612499999999999" height="25.874999999999996" fill="#e8ebf2"/></g>
+<text x="135.2875" y="367" font-size="22.5"><tspan class="type">Assignment</tspan> assignment =</text><g class="c c2"><rect x="133.2875" y="343.375" width="604" height="32.625" fill="#1b1f2a"/><rect class="k" style="animation-name:k2" x="135.2875" y="346.75" width="13.612499999999999" height="25.874999999999996" fill="#e8ebf2"/></g>
+<text x="162.5125" y="402" font-size="22.5"><tspan class="call">findEarliestFinish</tspan>(order,</text><g class="c c3"><rect x="160.5125" y="378.375" width="604" height="32.625" fill="#1b1f2a"/><rect class="k" style="animation-name:k3" x="162.5125" y="381.75" width="13.612499999999999" height="25.874999999999996" fill="#e8ebf2"/></g>
+<text x="189.7375" y="437" font-size="22.5">machines, downtimes,</text><g class="c c4"><rect x="187.7375" y="413.375" width="604" height="32.625" fill="#1b1f2a"/><rect class="k" style="animation-name:k4" x="189.7375" y="416.75" width="13.612499999999999" height="25.874999999999996" fill="#e8ebf2"/></g>
+<text x="189.7375" y="472" font-size="22.5">nextFreeTime);</text><g class="c c5"><rect x="187.7375" y="448.375" width="604" height="32.625" fill="#1b1f2a"/><rect class="k" style="animation-name:k5" x="189.7375" y="451.75" width="13.612499999999999" height="25.874999999999996" fill="#e8ebf2"/></g>
+<text x="135.2875" y="507" font-size="22.5">nextFreeTime.<tspan class="call">put</tspan>(</text><g class="c c6"><rect x="133.2875" y="483.375" width="604" height="32.625" fill="#1b1f2a"/><rect class="k" style="animation-name:k6" x="135.2875" y="486.75" width="13.612499999999999" height="25.874999999999996" fill="#e8ebf2"/></g>
+<text x="162.5125" y="542" font-size="22.5">assignment.<tspan class="call">machine</tspan>().<tspan class="call">getId</tspan>(),</text><g class="c c7"><rect x="160.5125" y="518.375" width="604" height="32.625" fill="#1b1f2a"/><rect class="k" style="animation-name:k7" x="162.5125" y="521.75" width="13.612499999999999" height="25.874999999999996" fill="#e8ebf2"/></g>
+<text x="162.5125" y="577" font-size="22.5">assignment.<tspan class="call">end</tspan>());</text><g class="c c8"><rect x="160.5125" y="553.375" width="604" height="32.625" fill="#1b1f2a"/><rect class="k" style="animation-name:k8" x="162.5125" y="556.75" width="13.612499999999999" height="25.874999999999996" fill="#e8ebf2"/></g>
+<text x="135.2875" y="612" font-size="22.5">assignments.<tspan class="call">add</tspan>(assignment);</text><g class="c c9"><rect x="133.2875" y="588.375" width="604" height="32.625" fill="#1b1f2a"/><rect class="k" style="animation-name:k9" x="135.2875" y="591.75" width="13.612499999999999" height="25.874999999999996" fill="#e8ebf2"/></g>
+<text x="80.8375" y="647" font-size="22.5">}</text><g class="c c10"><rect x="78.8375" y="623.375" width="604" height="32.625" fill="#1b1f2a"/><rect class="k" style="animation-name:k10" x="80.8375" y="626.75" width="13.612499999999999" height="25.874999999999996" fill="#e8ebf2"/></g>
+<text x="67.225" y="710" font-size="22.5">mvn test</text><g class="c c12"><rect x="65.225" y="686.375" width="604" height="32.625" fill="#1b1f2a"/><rect class="k" style="animation-name:k12" x="67.225" y="689.75" width="13.612499999999999" height="25.874999999999996" fill="#e8ebf2"/></g>
+<text class="o soft" style="animation-name:o0" x="40" y="745" font-size="22.5">Tests run: 18, Failures: 0, Errors: 0</text>
+<text class="o ok" style="animation-name:o1" x="40" y="780" font-size="22.5">BUILD SUCCESS</text>
+</g>
+<line x1="18" x2="622" y1="666.25" y2="666.25" stroke="#3a4152" stroke-width="2"/>
+<text class="ok" x="40" y="710" font-size="22.5">$</text>
+</g>
+<rect x="18" y="206" width="604" height="600" rx="10" fill="none" stroke="#3a4152" stroke-width="2"/>
+</svg>

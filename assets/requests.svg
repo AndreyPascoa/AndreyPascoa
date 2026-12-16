@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="t d">
+<title id="t">Optimistic concurrency in Stock Transfer</title>
+<desc id="d">Two managers approve transfers of the same stock at the same time. The API saves the first one and answers 200 OK; the second one gets 409 Conflict.</desc>
+<style>
+text{font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e8ebf2}.m,.m text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace}.soft{fill:#a3acbf}.dim{fill:#6b7489}
+.key{fill:#ff8fa3}.type{fill:#ffd479}.call{fill:#8ecbff}.ok{fill:#7ee2a0}.bad{fill:#ff8a7a}
+.v1{opacity:0}
+@keyframes v1{0%,45%{opacity:1}46%,100%{opacity:0}}
+.v2{opacity:1}
+@keyframes v2{0%,45%{opacity:0}46%,100%{opacity:1}}
+.s1{opacity:0}
+@keyframes s1{0%,44%{opacity:1}45%,100%{opacity:0}}
+.s2{opacity:1}
+@keyframes s2{0%,45%{opacity:0}46%,100%{opacity:1}}
+.q1{transform:translate(330px,44px);opacity:0}
+@keyframes q1{0%,5%{transform:translate(0,0);opacity:0}7%{transform:translate(0,0);opacity:1}20%{transform:translate(330px,44px);opacity:1}22%{transform:translate(330px,44px);opacity:0}100%{transform:translate(330px,44px);opacity:0}}
+.q2{transform:translate(330px,-44px);opacity:0}
+@keyframes q2{0%,8%{transform:translate(0,0);opacity:0}10%{transform:translate(0,0);opacity:1}23%{transform:translate(330px,-44px);opacity:1}25%{transform:translate(330px,-44px);opacity:0}100%{transform:translate(330px,-44px);opacity:0}}
+.u1{transform:translate(210px,0px);opacity:0}
+@keyframes u1{0%,27%{transform:translate(0,0);opacity:0}29%{transform:translate(0,0);opacity:1}42%{transform:translate(210px,0px);opacity:1}44%{transform:translate(210px,0px);opacity:0}100%{transform:translate(210px,0px);opacity:0}}
+.u2{transform:translate(210px,0px);opacity:0}
+@keyframes u2{0%,34%{transform:translate(0,0);opacity:0}36%{transform:translate(0,0);opacity:1}49%{transform:translate(210px,0px);opacity:1}51%{transform:translate(210px,0px);opacity:0}100%{transform:translate(210px,0px);opacity:0}}
+.r1{transform:translate(-235px,-31.299999999999997px);opacity:1}
+@keyframes r1{0%,52%{transform:translate(0,0);opacity:0}54%{transform:translate(0,0);opacity:1}66%{transform:translate(-235px,-31.299999999999997px);opacity:1}95%{transform:translate(-235px,-31.299999999999997px);opacity:1}98%,100%{transform:translate(-235px,-31.299999999999997px);opacity:0}}
+.r2{transform:translate(-215px,28.69999999999999px);opacity:1}
+@keyframes r2{0%,57%{transform:translate(0,0);opacity:0}59%{transform:translate(0,0);opacity:1}71%{transform:translate(-215px,28.69999999999999px);opacity:1}95%{transform:translate(-215px,28.69999999999999px);opacity:1}98%,100%{transform:translate(-215px,28.69999999999999px);opacity:0}}
+.l{stroke:#3a4152;stroke-width:2;stroke-dasharray:6 7}
+@media (prefers-reduced-motion:no-preference){.p,.v{animation-duration:13s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}}
+@media (prefers-reduced-motion:reduce){.p,.v{animation:none!important}}
+</style>
+<rect width="1200" height="320" rx="14" fill="#12151d"/>
+<line class="l" x1="230" y1="82" x2="560" y2="126"/><line class="l" x1="230" y1="210" x2="560" y2="166"/><line class="l" x1="790" y1="146" x2="1000" y2="146"/>
+<g class="m"><g class="p q1" style="animation-name:q1"><rect x="148.03" y="64.9" width="163.94" height="34.2" rx="6" fill="#12151d" stroke="#e8ebf2" stroke-width="2"/><text class="" x="230" y="88.46000000000001" font-size="19" text-anchor="middle">POST approve</text></g>
+<g class="p q2" style="animation-name:q2"><rect x="148.03" y="192.9" width="163.94" height="34.2" rx="6" fill="#12151d" stroke="#e8ebf2" stroke-width="2"/><text class="" x="230" y="216.46" font-size="19" text-anchor="middle">POST approve</text></g>
+<g class="p u1" style="animation-name:u1"><rect x="713.7775" y="128.9" width="152.445" height="34.2" rx="6" fill="#12151d" stroke="#e8ebf2" stroke-width="2"/><text class="" x="790" y="152.46" font-size="19" text-anchor="middle">Version = 1</text></g>
+<g class="p u2" style="animation-name:u2"><rect x="713.7775" y="128.9" width="152.445" height="34.2" rx="6" fill="#12151d" stroke="#e8ebf2" stroke-width="2"/><text class="" x="790" y="152.46" font-size="19" text-anchor="middle">Version = 1</text></g>
+<g class="p r1" style="animation-name:r1"><rect x="512.515" y="108.9" width="94.97" height="34.2" rx="6" fill="#12151d" stroke="#7ee2a0" stroke-width="2"/><text class="ok" x="560" y="132.46" font-size="19" text-anchor="middle">200 OK</text></g>
+<g class="p r2" style="animation-name:r2"><rect x="478.03" y="148.9" width="163.94" height="34.2" rx="6" fill="#12151d" stroke="#ff8a7a" stroke-width="2"/><text class="bad" x="560" y="172.46" font-size="19" text-anchor="middle">409 Conflict</text></g></g>
+<rect x="40" y="36" width="190" height="92" rx="10" fill="#1b1f2a" stroke="#3a4152" stroke-width="2"/><text x="135" y="77.25" font-size="20.900000000000002" font-weight="600" text-anchor="middle">Manager A</text><text class="soft m" x="135" y="103.85" font-size="17.48" text-anchor="middle">Next.js</text><rect x="40" y="164" width="190" height="92" rx="10" fill="#1b1f2a" stroke="#3a4152" stroke-width="2"/><text x="135" y="205.25" font-size="20.900000000000002" font-weight="600" text-anchor="middle">Manager B</text><text class="soft m" x="135" y="231.85" font-size="17.48" text-anchor="middle">Next.js</text><rect x="560" y="90" width="230" height="112" rx="10" fill="#1b1f2a" stroke="#3a4152" stroke-width="2"/><text x="675" y="141.25" font-size="20.900000000000002" font-weight="600" text-anchor="middle">Stock Transfer API</text><text class="soft m" x="675" y="167.85" font-size="17.48" text-anchor="middle">ASP.NET Core</text>
+<path d="M1000 94.2v103.6a80 18.2 0 0 0 160 0v-103.6" fill="#1b1f2a" stroke="#3a4152" stroke-width="2"/>
+<ellipse cx="1080" cy="94.2" rx="80" ry="18.2" fill="#252a37" stroke="#3a4152" stroke-width="2"/>
+<text x="1080" y="147.9" font-size="20.900000000000002" font-weight="600" text-anchor="middle">SQL Server</text>
+<text class="m v v1" style="animation-name:v1" x="1080" y="174.5" font-size="17.48" text-anchor="middle">Version = 1</text><text class="m v v2" style="animation-name:v2" x="1080" y="174.5" font-size="17.48" text-anchor="middle">Version = 2</text>
+<text class="soft v s1" style="animation-name:s1" x="600" y="296" font-size="19" text-anchor="middle">Two managers approve the same stock</text><text class="soft v s2" style="animation-name:s2" x="600" y="296" font-size="19" text-anchor="middle">Only the first approval is saved</text>
+</svg>
